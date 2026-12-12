@@ -1,511 +1,731 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mentoria IA OSCE FMRP-USP</title>
-  <style>
-    :root {
-      --color-background: var(--color-cream-50, #FCFCF9);
-      --color-surface: var(--color-cream-100, #FFFFFD);
-      --color-text: var(--color-slate-900, #13343B);
-      --color-text-secondary: var(--color-slate-500, #626C71);
-      --color-primary: var(--color-teal-500, #21808D);
-      --color-primary-hover: var(--color-teal-600, #1D7480);
-      --color-secondary: rgba(94, 82, 64, 0.12);
-      --color-border: rgba(94, 82, 64, 0.2);
-      --radius-base: 8px;
-      --space-8: 8px;
-      --space-12: 12px;
-      --space-16: 16px;
-      --space-24: 24px;
-      --font-size-lg: 16px;
-      --font-size-xl: 18px;
-      --font-size-3xl: 24px;
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    }
-    body {
-      background: var(--color-background);
-      color: var(--color-text);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      margin: 0;
-      min-height: 100vh;
-      padding: 0;
-    }
-    header {
-      background: var(--color-surface);
-      box-shadow: var(--shadow-md);
-      padding: var(--space-16) 0;
-      margin-bottom: var(--space-16);
-      border-bottom: 1px solid var(--color-border);
-      text-align: center;
-    }
-    h1 {
-      font-size: var(--font-size-3xl);
-      margin: 0 0 var(--space-8) 0;
-      color: var(--color-primary);
-    }
-    .syllabus {
-      max-width: 920px;
-      margin: 0 auto var(--space-16) auto;
-      padding: var(--space-16);
-      background: var(--color-surface);
-      border-radius: var(--radius-base);
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--color-border);
-    }
-    .main-content {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-16);
-      max-width: 1180px;
-      margin: auto;
-    }
-    .stations, .dashboard {
-      flex: 1 1 340px;
-      background: var(--color-surface);
-      border-radius: var(--radius-base);
-      padding: var(--space-16);
-      border: 1px solid var(--color-border);
-      box-shadow: var(--shadow-md);
-      min-width: 320px;
-    }
-
-    .stations h2 {
-      font-size: var(--font-size-xl);
-      margin-bottom: var(--space-8);
-      color: var(--color-primary);
-    }
-    .phases-nav {
-      margin-bottom: var(--space-12);
-      display: flex;
-      gap: var(--space-8);
-      flex-wrap: wrap;
-    }
-    .phase-btn {
-      padding: var(--space-8) var(--space-16);
-      border-radius: var(--radius-base);
-      background: var(--color-secondary);
-      color: var(--color-primary);
-      font-weight: 500;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .phase-btn.active {
-      background: var(--color-primary);
-      color: #fff;
-    }
-    .station-card {
-      margin-bottom: var(--space-16);
-      padding: var(--space-8) var(--space-12);
-      background: #fff9;
-      border-radius: var(--radius-base);
-      border-left: 4px solid var(--color-primary);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-    }
-    .station-card h3 {
-      margin: 0 0 4px 0;
-      font-size: var(--font-size-lg);
-      color: var(--color-text-secondary);
-    }
-    .question-block {
-      margin: 0 0 var(--space-8) 0;
-    }
-    .input-block label {
-      display: block;
-      margin-bottom: 2px;
-      color: var(--color-text-secondary);
-      font-size: var(--font-size-lg);
-    }
-    .input-block input, .input-block textarea, .input-block select {
-      width: 100%;
-      padding: 6px;
-      border-radius: var(--radius-base);
-      border: 1px solid var(--color-border);
-      background: var(--color-background);
-      font-size: var(--font-size-lg);
-      margin-bottom: var(--space-8);
-    }
-    .btn {
-      background: var(--color-primary);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius-base);
-      padding: var(--space-8) var(--space-16);
-      font-size: var(--font-size-lg);
-      cursor: pointer;
-      font-weight: 500;
-      transition: background 0.2s;
-    }
-    .btn:hover {
-      background: var(--color-primary-hover);
-    }
-    .feedback-block {
-      background: var(--color-secondary);
-      padding: var(--space-8);
-      border-radius: var(--radius-base);
-      margin-top: var(--space-8);
-      margin-bottom: var(--space-8);
-      font-size: var(--font-size-lg);
-      color: var(--color-primary);
-    }
-    .station-note {
-      color: var(--color-text-secondary);
-      font-size: 13px;
-      margin-top: 2px;
-    }
-    .dashboard h2 {
-      font-size: var(--font-size-xl);
-      color: var(--color-primary);
-      margin-bottom: var(--space-8);
-    }
-    .progress-bar-bg {
-      width: 100%;
-      height: 18px;
-      background: var(--color-secondary);
-      border-radius: var(--radius-base);
-      overflow: hidden;
-      margin-bottom: 6px;
-      border: 1px solid var(--color-border);
-    }
-    .progress-bar-inner {
-      height: 100%;
-      background: var(--color-primary);
-      transition: width 0.3s;
-      color: #fff;
-      font-weight: 700;
-      text-align: center;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding-left: var(--space-8);
-      border-radius: var(--radius-base);
-    }
-
-    .checklist-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: var(--space-8);
-      font-size: 14px;
-    }
-    .checklist-table th, .checklist-table td {
-      border: 1px solid var(--color-border);
-      padding: 4px 8px;
-      text-align: left;
-    }
-    .checklist-ok {
-      color: var(--color-primary);
-      font-weight: bold;
-    }
-    .checklist-fail {
-      color: #D91E32;
-      font-weight: bold;
-    }
-
-    @media (max-width: 900px) {
-      .main-content { flex-direction: column; }
-      .stations, .dashboard { width: 100%; min-width: 0; }
-    }
-
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentoria IA OSCE FMRP-USP · Simulador de Estações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<header>
-  <h1>Mentoria IA Literacy – OSCE FMRP-USP</h1>
-  <div>Syllabus resumido da mentoria e simulador prático, conforme o perfil da banca local</div>
-</header>
-<section class="syllabus">
-  <h2>Syllabus Resumido</h2>
-  <ul>
-    <li><b>Fase 1:</b> Anamnese, exame dirigido, comunicação</li>
-    <li><b>Fase 2:</b> Procedimentos médicos, decisão clínica SUS</li>
-    <li><b>Fase 3:</b> Casos complexos, bioética, liderança</li>
-    <li><b>Fase 4:</b> Avaliação OSCE final – integração das competências</li>
-  </ul>
-  <p><b>Formato:</b> Estações simuladas (role-play), feedback por IA, dashboard de progresso individual, checklists espelhados na FMRP-USP.<br>
-  <b>Carga horária sugerida:</b> 20 horas.</p>
-</section>
-<main class="main-content">
-  <section class="stations">
-    <h2>Simulador de Estações</h2>
-    <nav class="phases-nav" id="phases-nav"></nav>
-    <div id="station-area"></div>
-  </section>
-  <section class="dashboard">
-    <h2>Dashboard do Aluno</h2>
-    <div>
-      <b>Fase atual:</b> <span id="current-phase-label">-</span><br>
-      <b>Pontuação média (por fase):</b>
-      <div id="phases-progress"></div>
-      <b>Histórico de Estações:</b>
-      <div id="station-history"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark" aria-hidden="true">OSCE</div>
+        <div>
+          <h1 class="app-title">Mentoria IA OSCE FMRP-USP</h1>
+          <p class="app-subtitle">Simulador de estações com feedback estruturado e dashboard de progresso · V1 standalone, roteiro fixo</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="status-pill status-standalone">V1 Standalone · Roteiro Fixo</span>
+        <button id="btnResetAll" class="btn btn-ghost" type="button">Zerar sessão</button>
+      </div>
+    </header>
+
+    <div class="notice-banner" role="note">
+      <strong>Aviso metodológico e de segurança pedagógica:</strong> Esta V1 standalone executa casos fictícios com roteiro clínico determinístico no navegador para revisão de fluxo, checklist e contrato JSON. As pontuações têm caráter exclusivamente formativo e não substituem avaliação por examinador humano nem constituem evidência clínica primária.
     </div>
-  </section>
-</main>
-<script>
-  // Estrutura de Fases e Estações
-  const phases = [
-    {
-      key: "Fase 1",
-      label: "Anamnese, exame, comunicação",
-      stations: [
-        {
-          title: "Anamnese do paciente com dor abdominal aguda",
-          context: "Paciente masculino, 32 anos, dor abdominal intensa há 6h, irradiação para região lombar. Simule a anamnese dirigida.",
-          type: "roleplay",
-          checklist: [
-            { item: "Identifica sinais de gravidade (perfuração, choque, septicemia)", critical: true },
-            { item: "Pergunta sobre irradiação, intensidade, duração, fatores de piora/alívio", critical: true },
-            { item: "Levanta antecedentes pessoais relevantes", critical: false },
-            { item: "Explora sintomas associados (náuseas, vômitos, febre, etc)", critical: false },
-            { item: "Comunica-se de forma clara e empática", critical: false },
-          ]
-        },
-        {
-          title: "Exame físico cardíaco segmentar",
-          context: "Paciente do sexo feminino, 57 anos, chega com dispneia e dor torácica. Realize exame cardíaco.",
-          type: "roleplay",
-          checklist: [
-            { item: "Introduz-se e solicita consentimento", critical: false },
-            { item: "Higieniza as mãos", critical: true },
-            { item: "Ausculta corretamente todos os focos cardíacos", critical: true },
-            { item: "Identifica sopros ou bulhas anormais", critical: false },
-            { item: "Agradece ao paciente e orienta sobre resultado", critical: false },
-          ]
-        },
-        {
-          title: "Entrevista difícil: má notícia",
-          context: "Paciente jovem, suspeita de diagnóstico oncológico. Simule a comunicação utilizando protocolo SPIKES.",
-          type: "roleplay",
-          checklist: [
-            { item: "Planeja o ambiente adequadamente", critical: false },
-            { item: "Usa comunicação não violenta", critical: true },
-            { item: "Investiga entendimento prévio do paciente", critical: false },
-            { item: "Explica o diagnóstico de modo empático e claro", critical: true },
-            { item: "Oferece apoio e abertura para dúvidas", critical: false },
-          ]
-        },
-      ]
-    },
-    {
-      key: "Fase 2",
-      label: "Procedimentos médicos, decisão clínica",
-      stations: [
-        {
-          title: "Punção venosa periférica segura",
-          context: "Paciente hipotenso, indicação de volume venoso rápido. Simule o procedimento.",
-          type: "procedural",
-          checklist: [
-            { item: "Prepara materiais adequados", critical: true },
-            { item: "Higieniza as mãos", critical: true },
-            { item: "Usa EPI corretos", critical: false },
-            { item: "Realiza punção com técnica asséptica", critical: true },
-            { item: "Descarte correto dos materiais", critical: false },
-          ]
-        },
-        {
-          title: "Interpretação do ECG – supradesnivelamento do ST",
-          context: "Paciente de 62 anos, dor precordial intensa, chegada na emergência. Interprete o ECG fornecido.",
-          type: "ECG",
-          checklist: [
-            { item: "Identifica ritmo sinusal", critical: false },
-            { item: "Reconhece supradesnivelamento de ST", critical: true },
-            { item: "Aponta critérios para intervenção imediata", critical: true },
-            { item: "Relata ausência/presença de bloqueios", critical: false },
-            { item: "Indica conduta inicial correta", critical: true },
-          ]
-        },
-      ]
-    },
-    {
-      key: "Fase 3",
-      label: "Casos complexos, bioética, liderança",
-      stations: [
-        {
-          title: "Caso interdisciplinar: paciente politraumatizado",
-          context: "Treine abordagem inicial, priorizando ABCDE, comunicação com equipe e paciente. Enumere etapas.",
-          type: "complexo",
-          checklist: [
-            { item: "Aplica protocolo ABCDE corretamente", critical: true },
-            { item: "Organiza divisão de tarefas na equipe", critical: false },
-            { item: "Valoriza segurança global do paciente", critical: true },
-            { item: "Solicita exames essenciais com justificativa", critical: false },
-            { item: "Registra condutas de forma objetiva", critical: false },
-          ]
-        }
-      ]
-    },
-    {
-      key: "Fase 4",
-      label: "Avaliação OSCE Final Integrada",
-      stations: [
-        {
-          title: "Avaliação Full OSCE (caso integrado)",
-          context: "Simulação completa: anamnese, exame, conduta e comunicação em caso clínico misto (ex.: emergência hipertensiva em gestante).",
-          type: "integrado",
-          checklist: [
-            { item: "Sequência lógica e segura no atendimento", critical: true },
-            { item: "Demonstrou empatia e escuta ativa", critical: false },
-            { item: "Fundamentou hipóteses e condutas conforme protocolo SUS/FMRP", critical: true },
-            { item: "Manteve comunicação clara com equipe e paciente", critical: true },
-            { item: "Completou procedimento essencial corretamente", critical: false },
-          ]
-        }
-      ]
-    }
-  ];
 
-  let currentPhaseIdx = 0;
-  let currentStationIdx = 0;
+    <section class="panel syllabus-panel" aria-label="Syllabus resumido">
+      <h2>Syllabus resumido</h2>
+      <p>Mentoria IA Literacy para prova prática OSCE — Residência Médica FMRP-USP. Três estações formativas: anamnese em dor torácica aguda, exame físico em dispneia progressiva e comunicação pelo protocolo SPIKES, com checklist, evidências do diálogo e pontuação exclusivamente formativa.</p>
+    </section>
 
-  // Histórico do usuário
-  let userProgress = {
-    phaseScores: Array(phases.length).fill(null).map(_=>[]), // [[] for each phase]
-    checklistHistory: [], // {phaseIdx, stationIdx, performed, feedback, score}
-  };
+    <nav class="main-tabs" aria-label="Seções do módulo">
+      <button class="tab-btn active" data-tab="stations" type="button">Estações Clínicas (3)</button>
+      <button class="tab-btn" data-tab="dashboard" type="button">Dashboard &amp; Histórico</button>
+      <button class="tab-btn" data-tab="architecture" type="button">Arquitetura V1 → Produção</button>
+    </nav>
 
-  // Interface de navegação das fases
-  const phasesNav = document.getElementById('phases-nav');
-  const stationArea = document.getElementById('station-area');
-  const dashboardLabel = document.getElementById('current-phase-label');
-  const phasesProgressEl = document.getElementById('phases-progress');
-  const stationHistoryEl = document.getElementById('station-history');
-  // Renderiza navegação por fases
-  function renderPhasesNav() {
-    phasesNav.innerHTML = '';
-    phases.forEach((p, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'phase-btn' + (i===currentPhaseIdx?' active':'');
-      btn.innerText = p.key;
-      btn.onclick = () => { currentPhaseIdx = i; currentStationIdx = 0; renderStations(); renderDashboard(); };
-      phasesNav.appendChild(btn);
-    });
-  }
-  
-  function renderStations() {
-    dashboardLabel.textContent = phases[currentPhaseIdx].label;
-    stationArea.innerHTML = '';
-    const phase = phases[currentPhaseIdx];
-    phase.stations.forEach((st, idx) => {
-      const card = document.createElement('div');
-      card.className = 'station-card';
-      card.innerHTML = `
-        <h3>Estação ${idx+1}: ${st.title}</h3>
-        <div class="question-block">${st.context}</div>
-        <form class="station-form" data-idx="${idx}">
-          <div class="input-block">
-            <label>Resposta/Simulação:</label>
-            <textarea required rows="4" name="roleanswer" placeholder="Descreva como realizaria a tarefa, incluindo falas, decisões, sequência de abordagem..."></textarea>
+    <main>
+      <!-- TAB 1: STATIONS -->
+      <section id="tab-stations" class="tab-panel active">
+        <div class="station-selector" role="tablist" aria-label="Selecionar estação OSCE">
+          <button class="station-card active" data-station="anamnese" type="button">
+            <div class="station-card-head">
+              <span class="badge badge-teal">Estação 01</span>
+              <span class="station-score-pill" id="pill-score-anamnese">Não avaliada</span>
+            </div>
+            <h2>Anamnese · Dor Torácica Aguda</h2>
+            <p>Pronto-Socorro · Sr. Carlos Alberto, 58 anos. Investigação dirigida, fatores de risco e red flags.</p>
+          </button>
+
+          <button class="station-card" data-station="exame" type="button">
+            <div class="station-card-head">
+              <span class="badge badge-teal">Estação 02</span>
+              <span class="station-score-pill" id="pill-score-exame">Não avaliada</span>
+            </div>
+            <h2>Exame Físico · Dispneia Progressiva</h2>
+            <p>Emergência · Dona Maria Helena, 67 anos. Manobras dirigidas e liberação de achados objetivos.</p>
+          </button>
+
+          <button class="station-card" data-station="spikes" type="button">
+            <div class="station-card-head">
+              <span class="badge badge-teal">Estação 03</span>
+              <span class="station-score-pill" id="pill-score-spikes">Não avaliada</span>
+            </div>
+            <h2>Comunicação · Protocolo SPIKES</h2>
+            <p>Ambulatório · Sr. Roberto, 52 anos. Entrega de resultado anatomopatológico oncológico.</p>
+          </button>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Left: Patient interaction / Exam maneuvers -->
+          <div class="panel interaction-panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow" id="activeStationTag">ESTAÇÃO 01 · ANAMNESE</span>
+                <h3 id="activeStationTitle">Dor Torácica Aguda na Emergência</h3>
+              </div>
+              <div class="panel-actions">
+                <button id="btnToggleScript" class="btn btn-outline btn-sm" type="button">Ver roteiro oculto</button>
+                <button id="btnEvaluate" class="btn btn-primary btn-sm" type="button">Avaliar estação</button>
+              </div>
+            </div>
+
+            <div class="scenario-box" id="scenarioBox"></div>
+
+            <div class="hidden-script-box" id="hiddenScriptBox" hidden>
+              <div class="hidden-script-header">
+                <strong>Roteiro Oculto da Estação (Fonte de Verdade do Paciente Simulado)</strong>
+                <span class="mono-tag">dataset: osce-br-v1.json</span>
+              </div>
+              <div id="hiddenScriptContent"></div>
+            </div>
+
+            <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+            <div class="quick-prompts">
+              <span class="quick-label" id="quickLabel">Perguntas / Manobras sugeridas:</span>
+              <div id="quickChips" class="chip-group"></div>
+            </div>
+
+            <form id="chatForm" class="chat-form">
+              <label for="chatInput" class="sr-only">Digite sua pergunta ou fala ao paciente</label>
+              <input id="chatInput" type="text" placeholder="Digite sua pergunta, manobra ou fala clínica..." autocomplete="off" />
+              <button class="btn btn-primary" type="submit">Enviar</button>
+            </form>
           </div>
-          <button class="btn" type="submit">Avaliar estação</button>
-          <div class="station-note">Checklist automatizado baseado na banca FMRP-USP.</div>
-        </form>
-        <div class="feedback-block" id="feedback-${currentPhaseIdx}-${idx}" style="display:none"></div>
-      `;
-      stationArea.appendChild(card);
-      const form = card.querySelector('.station-form');
-      form.onsubmit = (e) => {
-        e.preventDefault();
-        avaliarEstacao(currentPhaseIdx, idx, st, form.roleanswer.value);
-      };
-    });
+
+          <!-- Right: Evaluation & Checklist -->
+          <div class="panel eval-panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">AVALIAÇÃO FORMATIVA · BANCA</span>
+                <h3>Checklist &amp; Evidências do Diálogo</h3>
+              </div>
+              <div class="subtab-toggle" role="tablist">
+                <button class="subtab-btn active" data-evalview="checklist" type="button">Checklist</button>
+                <button class="subtab-btn" data-evalview="json" type="button">JSON Juiz</button>
+              </div>
+            </div>
+
+            <div id="evalEmpty" class="eval-empty">
+              <p>Interaja com o paciente simulado (ou execute as manobras do exame) e clique em <strong>Avaliar estação</strong> para gerar a pontuação formativa, as evidências extraídas e o JSON estruturado.</p>
+            </div>
+
+            <div id="evalResults" class="eval-results" hidden>
+              <div class="score-summary">
+                <div class="score-circle">
+                  <span id="evalScoreValue">0%</span>
+                  <small>Nota formativa</small>
+                </div>
+                <div class="score-meta">
+                  <div class="meta-row"><span>Itens cobertos:</span><strong id="evalItemsCount">0/0</strong></div>
+                  <div class="meta-row"><span>Red flags críticas:</span><strong id="evalRedFlags">0/0</strong></div>
+                  <div class="meta-row"><span>Avaliador:</span><strong class="mono-inline">rule-judge-v1 (mock LLM)</strong></div>
+                </div>
+              </div>
+
+              <div id="evalChecklistView">
+                <ul id="checklistItems" class="checklist-list"></ul>
+              </div>
+
+              <div id="evalJsonView" hidden>
+                <div class="json-toolbar">
+                  <span class="mono-tag">application/json · schema v1</span>
+                  <button id="btnCopyJson" class="btn btn-ghost btn-sm" type="button">Copiar JSON</button>
+                </div>
+                <pre id="jsonOutput" class="json-pre"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Estações Avaliadas</span>
+            <strong class="kpi-value" id="kpiCompleted">0 / 3</strong>
+            <span class="kpi-sub">Sessão local atual</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Média Geral Formativa</span>
+            <strong class="kpi-value" id="kpiAverage">—</strong>
+            <span class="kpi-sub">Ponderação simples por estação</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Cobertura de Red Flags</span>
+            <strong class="kpi-value" id="kpiRedFlags">—</strong>
+            <span class="kpi-sub">Itens críticos de segurança</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Persistência</span>
+            <strong class="kpi-value">Em memória</strong>
+            <span class="kpi-sub">Pronto para migração Supabase</span>
+          </div>
+        </div>
+
+        <div class="panel dashboard-table-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">DESEMPENHO POR FASE</span>
+              <h3>Histórico de Avaliações da Sessão</h3>
+            </div>
+            <button id="btnExportSession" class="btn btn-outline btn-sm" type="button">Exportar JSON da sessão</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Horário</th>
+                  <th>Estação</th>
+                  <th>Nota Formativa</th>
+                  <th>Itens Cobertos</th>
+                  <th>Red Flags</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr>
+                  <td colspan="6" class="empty-cell">Nenhuma avaliação registrada ainda. Conclua uma estação e clique em "Avaliar estação".</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ARCHITECTURE -->
+      <section id="tab-architecture" class="tab-panel">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">PLANO SEQUENCIAL · V1 → PRODUÇÃO</span>
+              <h3>Mapa de Integração dos Serviços Citados</h3>
+            </div>
+            <span class="status-pill status-pending">Aguardando aprovação de escopo</span>
+          </div>
+          <p class="arch-intro">
+            Esta V1 standalone valida a experiência clínica, o roteiro fixo e o contrato JSON sem expor dados sensíveis nem realizar escritas em produção. Abaixo está o mapeamento exato de cada conector ativo para a promoção controlada.
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Componente</th>
+                  <th>Serviço / Conector</th>
+                  <th>Status na V1 Standalone</th>
+                  <th>Papel na Produção (Fase 2)</th>
+                  <th>Ressalva / Gate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Paciente Simulado &amp; Juiz LLM</strong></td>
+                  <td>Hugging Face (Inference Endpoints / Spaces)</td>
+                  <td><span class="badge badge-neutral">Mock determinístico</span></td>
+                  <td>Modelos abertos (Llama/Qwen/Gemma) com roteiro fixo + saída JSON estruturada.</td>
+                  <td>Validar concordância com docentes (kappa) e comparar modelos em PT-BR clínico.</td>
+                </tr>
+                <tr>
+                  <td><strong>Estação Oral (Voz)</strong></td>
+                  <td>Hugging Face (Whisper / TTS)</td>
+                  <td><span class="badge badge-neutral">Texto (pronto para áudio)</span></td>
+                  <td>Transcrição de diálogo falado + revisão pelo candidato.</td>
+                  <td>Medir WER em termos médicos e fármacos em português.</td>
+                </tr>
+                <tr>
+                  <td><strong>Banco de Casos &amp; Histórico</strong></td>
+                  <td>Supabase (Postgres + RLS)</td>
+                  <td><span class="badge badge-neutral">Em memória (V1)</span></td>
+                  <td>Versionamento de estações JSON, tentativas anonimizadas e dashboard por fase.</td>
+                  <td>LGPD: anonimização, consentimento explícito e zero dado real de paciente.</td>
+                </tr>
+                <tr>
+                  <td><strong>Código &amp; Versionamento</strong></td>
+                  <td>GitHub + Vercel</td>
+                  <td><span class="badge badge-teal">Preview Standalone</span></td>
+                  <td>Repositório privado, CI/CD e deploy de produção com preview por PR.</td>
+                  <td>Confirmar nome do repositório e time Vercel antes de criar recursos.</td>
+                </tr>
+                <tr>
+                  <td><strong>Segurança &amp; Borda</strong></td>
+                  <td>Cloudflare One &amp; WAF</td>
+                  <td><span class="badge badge-neutral">Não aplicado</span></td>
+                  <td>Proteção de rotas, rate-limit de endpoints LLM e acesso autenticado para docentes.</td>
+                  <td>Definir política de acesso e validação de JWT no Worker.</td>
+                </tr>
+                <tr>
+                  <td><strong>Referências &amp; Conformidade</strong></td>
+                  <td>Consensus &amp; Midpage</td>
+                  <td><span class="badge badge-neutral">Sob demanda</span></td>
+                  <td>Lastro bibliográfico dos checklists (Consensus) e checagem regulatória/LGPD (Midpage).</td>
+                  <td>Revisão docente obrigatória antes de uso avaliativo somativo.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
   }
-  // IA Simulation (Feedback checklist local)
-  function avaliarEstacao(phaseIdx, stationIdx, st, resposta) {
-    // Simula avaliação de IA pelo checklist
-    const respostasNorm = resposta.toLocaleLowerCase();
-    let acertos = 0, total = st.checklist.length;
-    let itensAval = [];
-    st.checklist.forEach(chk => {
-      const norm = chk.item.toLocaleLowerCase().split(/[,;.]/).join("");
-      const found = norm.split(" ").some(word => word.length>4 && respostasNorm.includes(word));
-      if (found) acertos++;
-      itensAval.push({ item: chk.item, ok: found, critical: chk.critical });
-    });
-    // Score pondera os itens críticos
-    let nota = Math.round(100*(acertos/total));
-    const feedbacks = [];
-    itensAval.forEach((chk, i) => {
-      if (chk.ok) {
-        feedbacks.push(`<span class="checklist-ok">✔ ${chk.item}${chk.critical?" (essencial)":""}</span>`);
-      } else if (chk.critical) {
-        feedbacks.push(`<span class="checklist-fail">✘ ${chk.item} (essencial) – ponto a reforçar</span>`);
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
       } else {
-        feedbacks.push(`<span class="checklist-fail">✘ ${chk.item}</span>`);
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
       }
     });
 
-    // Considera station apenas uma vez por usuário
-    if (!userProgress.phaseScores[phaseIdx][stationIdx]) {
-      userProgress.phaseScores[phaseIdx][stationIdx] = nota;
-      userProgress.checklistHistory.push({
-        phaseIdx,
-        stationIdx,
-        performed: resposta,
-        feedback: `${nota} pontos<br>${feedbacks.join('<br>')}`,
-        score: nota
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
       });
     }
 
-    // Mostra feedback
-    const feedbackEl = document.getElementById(`feedback-${phaseIdx}-${stationIdx}`);
-    feedbackEl.style.display = "block";
-    feedbackEl.innerHTML = `<b>Nota: ${nota}</b><br>${feedbacks.join('<br>')}
-      <div style="margin-top:8px; color:#13343B;">
-      <i>Perfil da banca FMRP: valorização de clareza, segurança, lógica clínica e comunicação efetiva, com rigor em critérios essenciais (checklist crítico).</i>
-      </div>
-    `;
-    formDesabilitar(stationIdx);
-    renderDashboard();
-  }
-  function formDesabilitar(stationIdx) {
-    // Após submissão, bloqueia inputs
-    document.querySelectorAll('.station-form')[stationIdx].querySelector('textarea').setAttribute("readonly",true);
-    document.querySelectorAll('.station-form')[stationIdx].querySelector('button').setAttribute("disabled",true);
-  }
-  function calcMedia(arr) {
-    let v = arr.filter(x=>typeof x==="number");
-    return v.length ? Math.round(v.reduce((a,b)=>a+b,0)/v.length) : 0;
-  }
-  // Dashboard: Evolução do aluno e checklists
-  function renderDashboard() {
-    // Progresso por fase
-    phasesProgressEl.innerHTML = '';
-    phases.forEach((ph, i) => {
-      const media = calcMedia(userProgress.phaseScores[i]);
-      const done = userProgress.phaseScores[i].filter(x=>typeof x==="number").length;
-      const total = ph.stations.length;
-      phasesProgressEl.innerHTML += `
-        <div>${ph.key} (${done}/${total} estações)</div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-inner" style="width:${media}%;background:var(--color-primary);">${media}%</div>
-        </div>
-      `;
-    });
-    stationHistoryEl.innerHTML = '';
-    if (userProgress.checklistHistory.length === 0) {
-      stationHistoryEl.innerHTML = '<i>Ainda não há estações avaliadas.</i>';
-    } else {
-      userProgress.checklistHistory.slice().reverse().forEach(h => {
-        let nome = `${phases[h.phaseIdx].key} – ${phases[h.phaseIdx].stations[h.stationIdx].title}`;
-        stationHistoryEl.innerHTML += `<div style="margin-bottom:4px;">
-          <b>${nome}</b>
-          <div>${h.feedback}</div>
-          <details><summary>Resposta enviada</summary><pre style="white-space:pre-line; font-size:13px">${h.performed}</pre></details>
-        </div>`;
-      });
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
     }
   }
-  // Inicialização
-  renderPhasesNav();
-  renderStations();
-  renderDashboard();
-</script>
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-</body>
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
 </html>
